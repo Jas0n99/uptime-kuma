@@ -46,8 +46,14 @@ class NTPMonitorType extends MonitorType {
             // Use root dispersion for graphing (shows server clock quality, not network conditions)
             heartbeat.ping = rootDispersion;
 
+            // Build message with refid change notification if applicable
+            let refidNote = "";
+            if (monitor.ntp_last_refid && refid !== monitor.ntp_last_refid) {
+                refidNote = ` (RefID changed: ${monitor.ntp_last_refid} → ${refid})`;
+            }
+
             // Store values for display and comparison
-            heartbeat.msg = `Stratum: ${stratum}, RefID: ${refid}, Offset: ${offset.toFixed(3)}ms, Delay: ${roundTripDelay.toFixed(3)}ms, Dispersion: ${rootDispersion.toFixed(3)}ms`;
+            heartbeat.msg = `Stratum: ${stratum}, RefID: ${refid}${refidNote}, Offset: ${offset.toFixed(3)}ms, Delay: ${roundTripDelay.toFixed(3)}ms, Dispersion: ${rootDispersion.toFixed(3)}ms`;
 
             // Check for stratum 16 (unsynchronized) - this is DOWN
             if (stratum === 16) {

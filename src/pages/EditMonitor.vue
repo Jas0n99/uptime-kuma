@@ -514,21 +514,6 @@
             {{ $t("ntp.dispersionThresholdHelp") }}
         </div>
     </div>
-
-    <div class="form-check my-3">
-        <input
-            id="ntp-alert-refid"
-            v-model="monitor.ntp_alert_refid_change"
-            class="form-check-input"
-            type="checkbox"
-        />
-        <label class="form-check-label" for="ntp-alert-refid">
-            {{ $t("ntp.alertRefidChange") }}
-        </label>
-        <div class="form-text">
-            {{ $t("ntp.alertRefidChangeHelp") }}
-        </div>
-    </div>
 </template>
 
                             <!-- DNS Resolver Server -->
@@ -1486,7 +1471,6 @@ const monitorDefaults = {
     ntp_stratum_threshold: 5,
     ntp_time_offset_threshold: 1000,
     ntp_root_dispersion_threshold: 500,
-    ntp_alert_refid_change: false,
 };
 
 export default {

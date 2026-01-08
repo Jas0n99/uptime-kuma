@@ -1318,7 +1318,5 @@
     "ntp.offsetThreshold": "Time Offset Threshold (ms)",
     "ntp.offsetThresholdHelp": "Mark as down if time offset exceeds this value in milliseconds",
     "ntp.dispersionThreshold": "Root Dispersion Threshold (ms)",
-    "ntp.dispersionThresholdHelp": "Mark as down if root dispersion exceeds this value. Dispersion indicates the server's clock accuracy/quality",
-    "ntp.alertRefidChange": "Alert on Reference ID Change",
-    "ntp.alertRefidChangeHelp": "Mark as down when the NTP server's reference ID changes (indicates upstream source change)"
+    "ntp.dispersionThresholdHelp": "Mark as down if root dispersion exceeds this value. Dispersion indicates the server's clock accuracy/quality"
 }
