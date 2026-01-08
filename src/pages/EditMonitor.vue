@@ -30,6 +30,9 @@
                                         <option value="snmp">
                                             SNMP
                                         </option>
+                                        <option value="ntp">
+                                            NTP
+                                        </option>
                                         <option value="keyword">
                                             HTTP(s) - {{ $t("Keyword") }}
                                         </option>
@@ -326,7 +329,7 @@
 
                             <!-- Hostname -->
                             <!-- TCP Port / Ping / DNS / Steam / MQTT / Radius / Tailscale Ping / SNMP / SMTP / SIP Options only -->
-                            <div v-if="monitor.type === 'port' || monitor.type === 'ping' || monitor.type === 'dns' || monitor.type === 'steam' || monitor.type === 'gamedig' || monitor.type === 'mqtt' || monitor.type === 'radius' || monitor.type === 'tailscale-ping' || monitor.type === 'smtp' || monitor.type === 'snmp' || monitor.type ==='sip-options'" class="my-3">
+                            <div v-if="monitor.type === 'port' || monitor.type === 'ping' || monitor.type === 'dns' || monitor.type === 'steam' || monitor.type === 'gamedig' || monitor.type === 'mqtt' || monitor.type === 'radius' || monitor.type === 'tailscale-ping' || monitor.type === 'smtp' || monitor.type === 'snmp' || monitor.type ==='sip-options' || monitor.type === 'ntp'" class="my-3">
                                 <label for="hostname" class="form-label">{{ $t("Hostname") }}</label>
                                 <input
                                     id="hostname"
@@ -461,6 +464,72 @@
                                     </div>
                                 </div>
                             </div>
+
+<!-- NTP Configuration -->
+<template v-if="monitor.type === 'ntp'">
+    <h4 class="mt-4">{{ $t("ntp.thresholdsTitle") }}</h4>
+    
+    <div class="my-3">
+        <label for="ntp-stratum-threshold" class="form-label">{{ $t("ntp.stratumThreshold") }}</label>
+        <input
+            id="ntp-stratum-threshold"
+            v-model.number="monitor.ntp_stratum_threshold"
+            type="number"
+            class="form-control"
+            min="1"
+            max="15"
+            placeholder="5"
+        />
+        <div class="form-text">
+            {{ $t("ntp.stratumThresholdHelp") }}
+        </div>
+    </div>
+
+    <div class="my-3">
+        <label for="ntp-offset-threshold" class="form-label">{{ $t("ntp.offsetThreshold") }}</label>
+        <input
+            id="ntp-offset-threshold"
+            v-model.number="monitor.ntp_time_offset_threshold"
+            type="number"
+            class="form-control"
+            min="1"
+            placeholder="1000"
+        />
+        <div class="form-text">
+            {{ $t("ntp.offsetThresholdHelp") }}
+        </div>
+    </div>
+
+    <div class="my-3">
+        <label for="ntp-dispersion-threshold" class="form-label">{{ $t("ntp.dispersionThreshold") }}</label>
+        <input
+            id="ntp-dispersion-threshold"
+            v-model.number="monitor.ntp_root_dispersion_threshold"
+            type="number"
+            class="form-control"
+            min="1"
+            placeholder="500"
+        />
+        <div class="form-text">
+            {{ $t("ntp.dispersionThresholdHelp") }}
+        </div>
+    </div>
+
+    <div class="form-check my-3">
+        <input
+            id="ntp-alert-refid"
+            v-model="monitor.ntp_alert_refid_change"
+            class="form-check-input"
+            type="checkbox"
+        />
+        <label class="form-check-label" for="ntp-alert-refid">
+            {{ $t("ntp.alertRefidChange") }}
+        </label>
+        <div class="form-text">
+            {{ $t("ntp.alertRefidChangeHelp") }}
+        </div>
+    </div>
+</template>
 
                             <!-- DNS Resolver Server -->
                             <!-- For DNS Type -->
@@ -1414,6 +1483,10 @@ const monitorDefaults = {
     rabbitmqPassword: "",
     conditions: [],
     system_service_name: "",
+    ntp_stratum_threshold: 5,
+    ntp_time_offset_threshold: 1000,
+    ntp_root_dispersion_threshold: 500,
+    ntp_alert_refid_change: false,
 };
 
 export default {
@@ -1824,6 +1897,11 @@ message HealthCheckResponse {
                     this.monitor.port = "1812";
                 } else if (this.monitor.type === "snmp") {
                     this.monitor.port = "161";
+                } else if (this.monitor.type === "ntp") {
+                    this.monitor.port = "123";
+                    if (oldType || this.isAdd) {
+                        this.monitor.interval = 256;
+                    }
                 } else {
                     this.monitor.port = undefined;
                 }
